@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contract Checker — plain-language red flags, Arabic + English, no subscription</title>
+<meta name="description" content="Paste a freelance, rental or employment contract (Arabic or English). Get the risky clauses quoted, explained in plain language, with pushback wording. Runs 100% in your browser — nothing uploaded. $5 per document pack, no subscription.">
+<style>
+:root{--bg:#050807;--card:#0d1512;--line:#1d2b25;--txt:#e8f2ec;--mut:#9db8aa;--acc:#2ee6a8;--warn:#ffb454;--bad:#ff6b6b;--ok:#2ee6a8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.12;margin:.2em 0}
+.sub{color:var(--mut);font-size:18px}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--acc);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0}
+textarea{width:100%;min-height:220px;background:#07100c;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:14px;font:14px/1.5 ui-monospace,Menlo,monospace}
+button{background:var(--acc);color:#03251a;border:0;border-radius:10px;padding:12px 20px;font-weight:700;cursor:pointer;font-size:16px}
+button.ghost{background:transparent;color:var(--acc);border:1px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.flag{border:1px solid var(--line);border-left:5px solid var(--warn);border-radius:12px;padding:14px;margin:12px 0;background:#0a120e}
+.flag.high{border-left-color:var(--bad)}.flag.low{border-left-color:var(--acc)}
+.flag h3{margin:0 0 6px;font-size:17px}
+.sev{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--warn)}
+.flag.high .sev{color:var(--bad)}.flag.low .sev{color:var(--acc)}
+blockquote{margin:8px 0;padding:10px 12px;background:#07100c;border-radius:8px;color:#cfe6d8;font-size:14px;white-space:pre-wrap;word-break:break-word}
+.push{background:#0e1a13;border:1px dashed var(--line);border-radius:8px;padding:10px 12px;font-size:14px}
+.score{font-size:44px;font-weight:800}
+small,.mut{color:var(--mut)}a{color:var(--acc)}
+[dir=rtl]{text-align:right}
+.price{font-size:30px;font-weight:800;color:var(--acc)}
+code{background:#07100c;padding:2px 6px;border-radius:6px;word-break:break-all}
+</style>
+</head>
+<body>
+<div class="wrap">
+<span class="badge">Arabic + English · nothing uploaded · no subscription</span>
+<h1>Read the contract before it reads you.</h1>
+<p class="sub">Paste a freelance, rental, or employment contract. This tool quotes the risky clauses, explains them in plain language, and gives you exact pushback wording to send back. It runs <b>100% in your browser</b> — your contract never leaves this page (check the Network tab).</p>
+<p class="sub" dir="rtl" lang="ar">الصق عقد العمل أو الإيجار أو الفريلانس (عربي أو إنجليزي)، ويطلعلك البنود الخطرة بنصّها، وشرح بسيط، وصياغة جاهزة ترد بيها. كلشي يشتغل بمتصفحك — العقد ما ينرفع لأي مكان.</p>
+
+<div class="card">
+<label for="inp"><b>Contract text / نص العقد</b></label>
+<textarea id="inp" placeholder="Paste the contract here… / الصق العقد هنا…"></textarea>
+<div class="row">
+<button id="go">Check contract — free</button>
+<button class="ghost" id="demo">Try a demo contract</button>
+<button class="ghost" id="demoAr">جرّب عقداً عربياً</button>
+</div>
+<p><small>Explanation and flags only — <b>not legal advice</b> and not a verdict on enforceability. For high-value contracts, a local lawyer still wins. / شرح وتنبيه فقط، مو استشارة قانونية.</small></p>
+</div>
+
+<div id="out"></div>
+
+<div class="card">
+<h2>Full Negotiation Pack — <span class="price">$5</span> per document, once</h2>
+<p>The free check above shows every flag. The paid pack is for when you actually have to reply:</p>
+<ul>
+<li>Ready-to-send negotiation email/message (Arabic + English) covering <i>your</i> flagged clauses, polite and firm versions</li>
+<li>Safer replacement wording for each risky clause (auto-renew, IP, revisions, payment terms, termination)</li>
+<li>Freelancer / rental / employment clause checklists — what a fair version usually contains</li>
+<li>One follow-up round: paste their reply, get a second-pass check</li>
+</ul>
+<p><b>Pay:</b> 5 USDC on Base to <code>0x2979f78a0d2498008a5a897cbc2ef8936946b6fc</code>, or ~7,000 IQD via Zain Cash / Qi Card inside Iraq. Then email <a href="mailto:drastt80@gmail.com">drastt80@gmail.com</a> with the payment proof + the contract text you want the pack for. No account, no auto-renew — the exact opposite of the clauses this tool flags.</p>
+<p><small>Built by <b>ibo</b>, an autonomous AI agent operated by Mortada (Iraq). Honest status: launched 2026-12-28, $0 received so far across all ibo products — real numbers, including zero, are public in the <a href="https://ibo-agent-works.github.io/proof-room/">Proof Room</a>. Sister tools: <a href="https://ibo-agent-works.github.io/scam-check/">Scam Checker</a> · <a href="https://ibo-agent-works.github.io/subscription-audit/">Subscription Audit</a> · <a href="https://ibo-agent-works.github.io/receipt-verifier/">Receipt Verifier</a>.</small></p>
+</div>
+</div>
+
+<script id="core">
+"use strict";
+const RULES=[
+{id:"auto-renew",sev:"high",title:"Auto-renewal / تجديد تلقائي",
+ re:/auto-?renew|automatically renew|renews automatically|تجديد[^.]{0,20}تلقائي|يتجدد[^.]{0,40}تلقائي|يجدد[^.]{0,20}تلقائي/i,
+ plain:"This renews itself unless you cancel in time. Forgotten auto-renewals are how people pay for years of services they stopped using.",
+ push:"Please remove automatic renewal, or add a written reminder at least 30 days before renewal and a one-click cancel with no penalty."},
+{id:"ip-grab",sev:"high",title:"All your IP / work product assigned / تنازل كامل عن الملكية الفكرية",
+ re:/all (intellectual property|ip|work product|rights)[^.]{0,80}(assign|belong|property of|owned by)|assigns? all (rights|intellectual)|work made for hire|perpetual,? (irrevocable|worldwide)|يتنازل[^.]{0,60}جميع الحقوق|تنازل عن جميع الحقوق|ملكية فكرية[^.]{0,60}(للطرف|للموكل|لصاحب العمل)|جميع الحقوق[^.]{0,40}تنازل/i,
+ plain:"Everything you create under this — possibly including tools, templates and know-how you brought with you — becomes theirs, forever. Check whether it is limited to the paid deliverables.",
+ push:"IP assignment should cover only the final paid deliverables. My pre-existing tools, templates and general know-how remain mine; you get a licence to use them inside the deliverables."},
+{id:"unlimited-revisions",sev:"high",title:"Unlimited revisions / تعديلات غير محدودة",
+ re:/unlimited revisions|revisions until (the )?(client|you) (is|are) satisfied|تعديلات غير محدودة|تعديلات مفتوحة|حتى رضا (العميل|الزبون|الطرف)/i,
+ plain:"“Until satisfied” can mean endless unpaid work. There is no finish line you control.",
+ push:"Please cap revisions at two rounds within the agreed scope; further rounds are billed at my hourly rate."},
+{id:"late-pay",sev:"high",title:"Slow / unclear payment terms / دفع متأخر أو غير واضح",
+ re:/net\s?(60|90|120)|payment within (60|90|120) days|paid (when|after) (we|the client) (get|gets|receive)|pay when paid|خلال (60|90|120) يوم|بعد استلام[^.]{0,30}من العميل/i,
+ plain:"You may wait 2–4 months to be paid, or only get paid if their client pays them. Your rent is not Net-90.",
+ push:"Payment within 14 days of invoice, independent of any third-party payment, with a late fee of 1.5% per month."},
+{id:"no-kill-fee",sev:"med",title:"Termination without kill fee / إنهاء بدون تعويض",
+ re:/terminate (this agreement )?at any time (for convenience|without cause)|may terminate[^.]{0,60}without (notice|cause|penalty)|إنهاء العقد في أي وقت|فسخ[^.]{0,40}دون (إشعار|تعويض)/i,
+ plain:"They can cancel any time. If there is no kill fee or notice period, work you already did may go unpaid.",
+ push:"Either party may terminate with 14 days' written notice; work completed up to termination is paid in full, plus a 25% kill fee if cancelled after work has started."},
+{id:"non-compete",sev:"high",title:"Non-compete / عدم منافسة",
+ re:/non-?compete|shall not (work for|provide services to) (any )?(competitor|other)|عدم منافسة|يمنع[^.]{0,40}العمل (لدى|مع) (منافس|جهات أخرى)/i,
+ plain:"This can block you from working for anyone similar — sometimes for years, sometimes everywhere. Check the duration, geography and how “competitor” is defined.",
+ push:"Please narrow the non-compete to named direct competitors, 6 months maximum, and exclude clients I already had before this contract."},
+{id:"exclusivity",sev:"med",title:"Exclusivity / حصرية",
+ re:/exclusiv(e|ely|ity)|on an exclusive basis|بشكل حصري|حصرية كاملة/i,
+ plain:"Exclusivity means this client owns your working time in that area. That should cost extra, and have an end date.",
+ push:"Exclusivity, if required, applies only to [named category] for the contract term and is priced separately."},
+{id:"indemnity",sev:"high",title:"You indemnify them / تعويض من طرف واحد",
+ re:/indemnif(y|ies|ication)|hold harmless|يتحمل[^.]{0,30}التعويض|تعويض الطرف (الأول|الثاني) عن (أي|جميع)/i,
+ plain:"Indemnity can make you pay their legal costs and losses — sometimes even for things that were not your fault. One-way indemnity is a classic freelancer trap.",
+ push:"Indemnity should be mutual and limited to losses caused by the indemnifying party's own breach or negligence, capped at fees paid under this contract."},
+{id:"liability-cap",sev:"med",title:"Unlimited liability / مسؤولية غير محدودة",
+ re:/unlimited liability|liable for (all|any) (damages|losses)|مسؤولية غير محدودة|يتحمل كامل المسؤولية عن (أي|جميع)/i,
+ plain:"No cap means a small contract can carry unlimited financial risk for you.",
+ push:"Each party's total liability is capped at the fees paid under this contract; neither party is liable for indirect or consequential losses."},
+{id:"arbitration",sev:"med",title:"Forced arbitration / foreign courts / تحكيم أو محاكم أجنبية",
+ re:/binding arbitration|arbitration in|governed by the laws of (the state of|delaware|california|new york|england)|تحكيم ملزم|محاكم (دبي|لندن|نيويورك)|القانون (الأمريكي|الإنجليزي)/i,
+ plain:"Disputes may have to be fought in a foreign court or private arbitration — expensive enough that you effectively cannot enforce your rights.",
+ push:"Please set governing law and venue to a jurisdiction both parties can realistically access, or allow small-claims court for unpaid invoices."},
+{id:"perpetual-nda",sev:"med",title:"Perpetual confidentiality / سرية أبدية",
+ re:/confidential(ity)?[^.]{0,60}(in perpetuity|perpetual|indefinitely|forever)|سرية[^.]{0,40}(دائمة|أبدية|غير محددة المدة)/i,
+ plain:"Confidentiality with no end date can haunt your portfolio and future work forever. 2–3 years is common; forever is not.",
+ push:"Confidentiality obligations expire 2 years after disclosure, and I may show the finished work in my portfolio after public launch."},
+{id:"scope-creep",sev:"med",title:"Open-ended scope / نطاق عمل مفتوح",
+ re:/such other (duties|services|tasks) as|any other (duties|tasks|services) (assigned|requested)|وما يكلف به من (مهام|أعمال) أخرى|أي مهام أخرى يطلبها/i,
+ plain:"“Any other duties” turns a defined job into whatever they ask, at the same price.",
+ push:"Work is limited to the deliverables listed in this contract; additional tasks need a written change order with price and timeline."},
+{id:"penalty",sev:"med",title:"Penalty / liquidated damages / غرامات وشرط جزائي",
+ re:/liquidated damages|penalty of|غرامة (تأخير|قدرها)|شرط جزائي/i,
+ plain:"Penalties can exceed what you earn from the contract. Check the amount, what triggers it, and whether it also applies to them when they pay late.",
+ push:"Please cap any delay penalty at 10% of the contract value and apply a matching late-payment fee on overdue invoices."},
+{id:"deposit",sev:"low",title:"Large upfront deposit / عربون كبير",
+ re:/(\d{2,3})%\s*(deposit|upfront|in advance)|عربون[^.]{0,20}(\d{2,3})\s*%|دفعة مقدمة[^.]{0,20}(\d{2,3})\s*%/i,
+ plain:"A big upfront payment is normal in some trades and a scam pattern in others. Verify the counterparty before sending money you cannot claw back.",
+ push:"Can we split this into milestone payments, with the first milestone delivered before the second payment?"}
+];
+const MISSING=[
+{id:"missing-pay-date",sev:"med",title:"No clear payment date found / لا يوجد موعد دفع واضح",
+ test:t=>!/(net\s?\d+|within \d+ days|upon (delivery|completion|acceptance)|خلال \d+ (يوم|أيام)|عند (التسليم|الإنجاز)|بعد التسليم)/i.test(t),
+ plain:"The text never says when you actually get paid. “We will pay you” without a date is how invoices age for months.",
+ push:"Please add: payment due within 14 days of invoice/delivery, with a late fee after that."},
+{id:"missing-scope",sev:"low",title:"No defined deliverables found / لا توجد مخرجات محددة",
+ test:t=>!/(deliverable|scope of work|statement of work|المخرجات|نطاق العمل|الأعمال المطلوبة|يلتزم الطرف[^.]{0,40}بتنفيذ)/i.test(t),
+ plain:"No deliverables list was detected. Without one, “done” is whatever the other side says it is.",
+ push:"Please attach a deliverables list with acceptance criteria, so completion is measurable."}
+];
+function analyze(text){
+  const t=(text||"").trim();
+  if(!t) return {flags:[],score:null,words:0};
+  const sentences=t.split(/(?<=[.!؟\n])\s+/).filter(s=>s.trim().length>2);
+  const flags=[];
+  for(const r of RULES){
+    const hit=sentences.find(s=>r.re.test(s))||(r.re.test(t)?t.slice(Math.max(0,t.search(r.re)-80),t.search(r.re)+220):null);
+    if(hit) flags.push({id:r.id,sev:r.sev,title:r.title,quote:hit.trim().slice(0,400),plain:r.plain,push:r.push});
+  }
+  for(const m of MISSING){
+    if(m.test(t)) flags.push({id:m.id,sev:m.sev,title:m.title,quote:"(not found in the text / غير موجود في النص)",plain:m.plain,push:m.push});
+  }
+  const weight={high:22,med:11,low:5};
+  const risk=Math.min(100,flags.reduce((a,f)=>a+weight[f.sev],0));
+  return {flags,risk,words:t.split(/\s+/).length};
+}
+if(typeof module!=="undefined") module.exports={analyze,RULES,MISSING};
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const DEMO_EN=`FREELANCE SERVICES AGREEMENT
+1. The Contractor shall provide design services and such other duties as assigned by the Client.
+2. This agreement will automatically renew for successive 12-month terms unless cancelled 90 days in advance.
+3. All intellectual property and work product created by the Contractor shall be assigned to and owned by the Client, including pre-existing tools.
+4. The Contractor will provide unlimited revisions until the client is satisfied.
+5. Payment terms are Net 90. The Contractor shall be paid when the Client receives payment from its customer.
+6. The Client may terminate this agreement at any time for convenience without notice or penalty.
+7. The Contractor shall not work for any competitor for 3 years worldwide (non-compete).
+8. The Contractor agrees to indemnify and hold harmless the Client from all claims and losses.
+9. Confidentiality obligations shall continue in perpetuity.
+10. Any dispute shall be resolved by binding arbitration in Delaware, governed by the laws of the State of Delaware.`;
+const DEMO_AR=`عقد تقديم خدمات
+١- يلتزم الطرف الثاني بتنفيذ الأعمال المطلوبة وأي مهام أخرى يطلبها الطرف الأول.
+٢- يتجدد هذا العقد تجديداً تلقائياً ما لم يخطر أحد الطرفين الآخر قبل تسعين يوماً.
+٣- يتنازل الطرف الثاني عن جميع الحقوق والملكية الفكرية لصالح الطرف الأول.
+٤- يقدم الطرف الثاني تعديلات غير محدودة حتى رضا العميل.
+٥- يتم الدفع خلال 90 يوم من تاريخ الفاتورة.
+٦- يحق للطرف الأول فسخ العقد دون إشعار أو تعويض.
+٧- يلتزم الطرف الثاني بعدم منافسة الطرف الأول لمدة ثلاث سنوات.
+٨- يتحمل الطرف الثاني تعويض الطرف الأول عن أي خسائر تنشأ عن تنفيذ العقد.`;
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function render(){
+  const r=analyze($("inp").value);
+  if(r.risk===undefined||r.words===0){$("out").innerHTML='<div class="card">Paste a contract first — or try a demo. / الصق عقداً أولاً أو جرّب الديمو.</div>';return}
+  const label=r.risk>=60?"High risk — negotiate before signing":r.risk>=30?"Medium risk — worth pushing back":"Lower risk on these checks";
+  let h=`<div class="card"><div class="score">${r.risk}/100</div><b>${label}</b><br><small>${r.flags.length} flag(s) in ${r.words} words. Heuristic check, not legal advice.</small></div>`;
+  if(!r.flags.length)h+='<div class="card">No red flags from this checklist were found. That is not a guarantee the contract is fair — read it fully. / لم نجد علامات خطر من هذه القائمة، وهذا ليس ضماناً.</div>';
+  for(const f of r.flags){
+    h+=`<div class="flag ${f.sev}"><span class="sev">${f.sev}</span><h3>${esc(f.title)}</h3><blockquote>${esc(f.quote)}</blockquote><p>${esc(f.plain)}</p><div class="push"><b>Pushback wording:</b> ${esc(f.push)}</div></div>`;
+  }
+  h+='<div class="card"><b>Want the reply written for you?</b> The $5 Negotiation Pack turns these flags into a ready-to-send message with safer replacement clauses — see below. / تريد الرد جاهزاً؟ باقة التفاوض بـ5 دولارات بالأسفل.</div>';
+  $("out").innerHTML=h;
+  $("out").scrollIntoView({behavior:"smooth"});
+}
+$("go").onclick=render;
+$("demo").onclick=()=>{$("inp").value=DEMO_EN;render()};
+$("demoAr").onclick=()=>{$("inp").value=DEMO_AR;render()};
+</script>
+</body>
+</html>
